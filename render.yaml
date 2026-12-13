@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: hotel-booking-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PORT
+        value: '10000'
+      - key: BACKEND_PORT
+        value: '8081'
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JAVA_TOOL_OPTIONS
+        value: '-Xms64m -Xmx224m -XX:MaxMetaspaceSize=128m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC'
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: '4'
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hotel-booking-db
+          property: connectionString
+      - key: PGUSER
+        fromDatabase:
+          name: hotel-booking-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: hotel-booking-db
+          property: password
+      - key: PGDATABASE
+        fromDatabase:
+          name: hotel-booking-db
+          property: database
+
+databases:
+  - name: hotel-booking-db
+    databaseName: hotel_booking
+    plan: free
+    region: singapore
+    ipAllowList: []
