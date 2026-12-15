@@ -50,7 +50,7 @@ const DateSelectInput = ({ form, className }) => {
               </FormItem>
             </PopoverTrigger>
             <PopoverContent
-              sideOffset="1"
+              sideOffset={1}
               align="start"
               className="w-[640px]"
               onOpenAutoFocus={(e) => e.preventDefault()}
@@ -58,7 +58,7 @@ const DateSelectInput = ({ form, className }) => {
               <Calendar
                 required
                 mode="range"
-                min={2}
+                min={1}
                 selected={field.value}
                 numberOfMonths={2}
                 fromMonth={new Date()}
