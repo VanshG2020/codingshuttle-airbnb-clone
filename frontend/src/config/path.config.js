@@ -6,7 +6,7 @@ const PATHS = {
   SIGN_UP: '/signup',
 
   HOTEL: '/hotels/:id',
-  SEARCH: 'SEARCH',
+  SEARCH: '/search',
 
   PROFILE: '/me/profile',
   BOOKING_HISTORY: '/me/booking-history',
