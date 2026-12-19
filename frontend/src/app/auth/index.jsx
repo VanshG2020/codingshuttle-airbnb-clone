@@ -5,7 +5,7 @@ import SignUp from './signup';
 
 const SignInPage = () => {
   return (
-    <AuthLayout title="Welcome Back" description="Please enter your details to Sign in">
+    <AuthLayout title="Welcome Back" description="Student demo, unaffiliated with Booking.com. Use test credentials only.">
       <SignIn />
     </AuthLayout>
   );
@@ -15,7 +15,7 @@ const SignUpPage = () => {
   return (
     <AuthLayout
       title="Create Account"
-      description="Please fill the form to Sign up"
+      description="Student demo, unaffiliated with Booking.com. Use fictional details and a unique test password."
     >
       <SignUp />
     </AuthLayout>
